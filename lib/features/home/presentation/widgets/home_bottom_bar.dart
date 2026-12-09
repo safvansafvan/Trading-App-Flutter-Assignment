@@ -31,18 +31,21 @@ class HomeBottomBar extends StatelessWidget {
   static String _labelOf(HomeTab tab) => switch (tab) {
     HomeTab.market => 'Market',
     HomeTab.watchlist => 'Watchlist',
+    HomeTab.holdings => 'Holdings',
     HomeTab.orders => 'Orders',
   };
 
   static IconData _iconOf(HomeTab tab) => switch (tab) {
     HomeTab.market => Icons.show_chart,
     HomeTab.watchlist => Icons.bookmark_border,
+    HomeTab.holdings => Icons.pie_chart_outline,
     HomeTab.orders => Icons.receipt_long_outlined,
   };
 
   static IconData _selectedIconOf(HomeTab tab) => switch (tab) {
     HomeTab.market => Icons.show_chart,
     HomeTab.watchlist => Icons.bookmark,
+    HomeTab.holdings => Icons.pie_chart,
     HomeTab.orders => Icons.receipt_long,
   };
 }

@@ -12,6 +12,7 @@ import 'package:trading_app_flutter_assignment/core/theme/app_theme.dart';
 import 'package:trading_app_flutter_assignment/features/market/domain/repository/market_repository.dart';
 import 'package:trading_app_flutter_assignment/features/market/presentation/cubit/feed_settings_cubit.dart';
 import 'package:trading_app_flutter_assignment/features/market/presentation/cubit/market_cubit.dart';
+import 'package:trading_app_flutter_assignment/features/holdings/presentation/cubit/holdings_cubit.dart';
 import 'package:trading_app_flutter_assignment/features/home/presentation/cubit/home_cubit.dart';
 import 'package:trading_app_flutter_assignment/features/home/presentation/screens/home_screen.dart';
 import 'package:trading_app_flutter_assignment/features/watchlist/presentation/cubit/watchlist_cubit.dart';
@@ -53,6 +54,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => MarketCubit(repository: getIt())),
         BlocProvider(create: (_) => FeedSettingsCubit(repository: getIt())),
         BlocProvider(create: (_) => HomeCubit()),
+        BlocProvider(
+          create: (_) => HoldingsCubit(trading: getIt(), market: getIt()),
+        ),
         BlocProvider(
           create: (_) => WatchlistCubit(repository: getIt())..load(),
         ),

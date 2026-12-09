@@ -159,8 +159,15 @@ class OrderConfirmationScreen extends StatelessWidget {
                       ),
                       AppSize.space8,
                       KButton(
+                        text: 'View holdings',
+                        isOutlined: true,
+                        onTap: () => _goTo(context, HomeTab.holdings),
+                      ),
+                      AppSize.space8,
+                      KButton(
                         text: 'View orders',
                         isOutlined: true,
+                        borderColor: AppColors.textSecondary,
                         onTap: () => _goTo(context, HomeTab.orders),
                       ),
                     ],
