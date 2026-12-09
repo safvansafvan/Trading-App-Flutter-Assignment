@@ -84,11 +84,15 @@ class KButton extends StatelessWidget {
                         ),
                         SizedBox(width: Responsive.gap(context, 6)),
                       ],
-                      KLabel(
-                        text: text,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: foreground,
+                      Flexible(
+                        child: KLabel(
+                          text: text,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: foreground,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

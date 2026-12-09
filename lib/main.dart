@@ -12,7 +12,9 @@ import 'package:trading_app_flutter_assignment/core/theme/app_theme.dart';
 import 'package:trading_app_flutter_assignment/features/market/domain/repository/market_repository.dart';
 import 'package:trading_app_flutter_assignment/features/market/presentation/cubit/feed_settings_cubit.dart';
 import 'package:trading_app_flutter_assignment/features/market/presentation/cubit/market_cubit.dart';
-import 'package:trading_app_flutter_assignment/features/market/presentation/screens/market_screen.dart';
+import 'package:trading_app_flutter_assignment/features/home/presentation/cubit/home_cubit.dart';
+import 'package:trading_app_flutter_assignment/features/home/presentation/screens/home_screen.dart';
+import 'package:trading_app_flutter_assignment/features/watchlist/presentation/cubit/watchlist_cubit.dart';
 import 'package:trading_app_flutter_assignment/features/widgets/app_lifecycle_gate.dart';
 
 void main() {
@@ -50,6 +52,10 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => MarketCubit(repository: getIt())),
         BlocProvider(create: (_) => FeedSettingsCubit(repository: getIt())),
+        BlocProvider(create: (_) => HomeCubit()),
+        BlocProvider(
+          create: (_) => WatchlistCubit(repository: getIt())..load(),
+        ),
       ],
       child: Builder(
         builder: (context) => AppLifecycleGate(
@@ -71,7 +77,7 @@ class MyApp extends StatelessWidget {
               navigatorKey: AppNavigation.navigationKey,
               scaffoldMessengerKey: AppNavigation.messengerKey,
               theme: AppTheme.light(),
-              home: const MarketScreen(),
+              home: const HomeScreen(),
             ),
           ),
         ),

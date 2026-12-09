@@ -3,6 +3,9 @@ import 'package:trading_app_flutter_assignment/core/utils/local_storage/storage.
 import 'package:trading_app_flutter_assignment/features/market/data/datasource/mock_market_datasource.dart';
 import 'package:trading_app_flutter_assignment/features/market/data/repository/market_repository_impl.dart';
 import 'package:trading_app_flutter_assignment/features/market/domain/repository/market_repository.dart';
+import 'package:trading_app_flutter_assignment/features/watchlist/data/datasource/watchlist_local_datasource.dart';
+import 'package:trading_app_flutter_assignment/features/watchlist/data/repository/watchlist_repository_impl.dart';
+import 'package:trading_app_flutter_assignment/features/watchlist/domain/repository/watchlist_repository.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -18,5 +21,14 @@ Future<void> setup() async {
   getIt.registerSingleton<MockMarketDataSource>(MockMarketDataSource());
   getIt.registerSingleton<MarketRepository>(
     MarketRepositoryImpl(datasource: getIt<MockMarketDataSource>()),
+  );
+
+  // Watchlists
+  getIt.registerLazySingleton<WatchlistLocalDataSource>(
+    () => WatchlistLocalDataSource(storage: getIt<LocalStorage>()),
+  );
+  getIt.registerLazySingleton<WatchlistRepository>(
+    () =>
+        WatchlistRepositoryImpl(datasource: getIt<WatchlistLocalDataSource>()),
   );
 }
