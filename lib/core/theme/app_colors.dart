@@ -41,4 +41,11 @@ class AppColors {
 
   static const warning = Color(0xffB54708);
   static const warningBg = Color(0xffFEF0C7);
+
+  /// Gain / loss / neutral colour for any signed value (price change, P&L).
+  static Color forSign(num value) => value > 0
+      ? gain
+      : value < 0
+      ? loss
+      : neutral;
 }

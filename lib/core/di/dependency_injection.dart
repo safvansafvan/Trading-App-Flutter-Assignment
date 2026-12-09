@@ -1,5 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:trading_app_flutter_assignment/core/utils/local_storage/storage.dart';
+import 'package:trading_app_flutter_assignment/features/market/data/datasource/mock_market_datasource.dart';
+import 'package:trading_app_flutter_assignment/features/market/data/repository/market_repository_impl.dart';
+import 'package:trading_app_flutter_assignment/features/market/domain/repository/market_repository.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -10,4 +13,10 @@ Future<void> setup() async {
   final storage = LocalStorage();
   await storage.initStorage();
   getIt.registerSingleton<LocalStorage>(storage);
+
+  // Market data: one feed engine, one repository, shared by the whole app.
+  getIt.registerSingleton<MockMarketDataSource>(MockMarketDataSource());
+  getIt.registerSingleton<MarketRepository>(
+    MarketRepositoryImpl(datasource: getIt<MockMarketDataSource>()),
+  );
 }

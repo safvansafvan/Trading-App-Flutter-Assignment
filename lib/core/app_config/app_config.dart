@@ -38,8 +38,9 @@ class AppConfig {
   static const int tickVolatilityBps = 2;
 
   /// Strength of the pull back towards the previous close (per tick, in
-  /// percent of the current gap).
-  static const int meanReversionPercent = 1;
+  /// per-mille of the current gap). Keeps long sessions inside a realistic
+  /// intraday range instead of random-walking away.
+  static const int meanReversionPerMille = 1;
 
   /// Background flash length for a price change.
   static const Duration flashDuration = Duration(milliseconds: 450);
