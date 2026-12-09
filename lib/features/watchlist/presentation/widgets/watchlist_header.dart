@@ -38,10 +38,10 @@ class WatchlistHeader extends StatelessWidget {
                 KLabel(
                   text: count == 0
                       ? 'No stocks'
-                      : '$count stock${count == 1 ? '' : 's'} · drag ≡ to reorder · swipe to remove',
+                      : '$count stock${count == 1 ? '' : 's'} · drag to reorder · swipe to remove',
                   fontSize: 10.5,
                   color: AppColors.textSecondary,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

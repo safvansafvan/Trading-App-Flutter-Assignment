@@ -27,26 +27,32 @@ class HoldingsSortBar extends StatelessWidget {
           ),
           // A Wrap, not a Row: on narrow screens or with a large system font
           // the chips flow onto a second line instead of overflowing.
-          child: Wrap(
-            spacing: Responsive.gap(context, 8),
-            runSpacing: Responsive.gap(context, 6),
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const KLabel(
-                text: 'Sort by',
-                fontSize: 12,
-                color: AppColors.textSecondary,
-              ),
-              for (final option in HoldingSortField.values)
-                KChip(
-                  label: option.label,
-                  selected: option == field,
-                  trailingIcon: option == field
-                      ? (ascending ? Icons.arrow_upward : Icons.arrow_downward)
-                      : null,
-                  onTap: () => context.read<HoldingsCubit>().sortBy(option),
+          child: SizedBox(
+            // Full width, so the chips stay left-aligned under the summary.
+            width: double.infinity,
+            child: Wrap(
+              spacing: Responsive.gap(context, 8),
+              runSpacing: Responsive.gap(context, 6),
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const KLabel(
+                  text: 'Sort by',
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
                 ),
-            ],
+                for (final option in HoldingSortField.values)
+                  KChip(
+                    label: option.label,
+                    selected: option == field,
+                    trailingIcon: option == field
+                        ? (ascending
+                              ? Icons.arrow_upward
+                              : Icons.arrow_downward)
+                        : null,
+                    onTap: () => context.read<HoldingsCubit>().sortBy(option),
+                  ),
+              ],
+            ),
           ),
         );
       },

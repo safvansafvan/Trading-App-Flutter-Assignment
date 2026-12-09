@@ -168,8 +168,8 @@ class _MaxShortcut extends StatelessWidget {
             Expanded(
               child: KLabel(
                 text: side == OrderSide.buy
-                    ? 'You can afford up to'
-                    : 'You can sell up to',
+                    ? 'Affordable quantity'
+                    : 'Quantity you can sell',
                 fontSize: 12,
                 color: AppColors.textSecondary,
               ),
