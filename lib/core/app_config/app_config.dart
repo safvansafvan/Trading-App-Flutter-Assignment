@@ -48,6 +48,9 @@ class AppConfig {
   // ── Orders ────────────────────────────────────────────────────────────────
   static const int maxOrderQuantity = 100000;
 
+  /// Order history kept on the device (oldest are dropped beyond this).
+  static const int maxStoredOrders = 500;
+
   // ── Watchlists ────────────────────────────────────────────────────────────
   static const int maxWatchlists = 10;
   static const int maxWatchlistNameLength = 24;

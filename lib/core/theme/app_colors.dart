@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trading_app_flutter_assignment/core/constants/enums.dart';
 
 class AppColors {
   AppColors._();
@@ -41,6 +42,8 @@ class AppColors {
 
   static const warning = Color(0xffB54708);
   static const warningBg = Color(0xffFEF0C7);
+
+  static Color forSide(OrderSide side) => side == OrderSide.buy ? buy : sell;
 
   /// Gain / loss / neutral colour for any signed value (price change, P&L).
   static Color forSign(num value) => value > 0

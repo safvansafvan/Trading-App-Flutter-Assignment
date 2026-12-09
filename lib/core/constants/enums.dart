@@ -22,4 +22,4 @@ enum HoldingSortField {
   };
 }
 
-enum HomeTab { market, watchlist }
+enum HomeTab { market, watchlist, orders }
